@@ -1,3 +1,7 @@
 export default function Courses() {
-  return <h1>Courses</h1>;
+  return (
+    <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
+      Courses
+    </h1>
+  );
 }

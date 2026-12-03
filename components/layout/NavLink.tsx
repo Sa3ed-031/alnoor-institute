@@ -2,13 +2,9 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import type { NavItem } from "@/lib/types";
 
-type NavLinkProps = {
-  href: string;
-  label: string;
-};
-
-export default function NavLink({ href, label }: NavLinkProps) {
+export default function NavLink({ href, label }: NavItem) {
   const pathname = usePathname();
   const isActive = href === "/" ? pathname === "/" : pathname.startsWith(href);
 
