@@ -1,10 +1,8 @@
 # ملاحظات Next.js 📘
-
 > رحلتي بتعلّم Next.js + TypeScript عن طريق بناء مشروع **معهد النور** (`alnoor-institute`).
 > هالملف بيتحدّث **كل يوم**: المفهوم، والكود، والأخطاء يلي وقعت فيها، وأسئلة اليوم مع أجوبتها.
 
 **كيف أستعمله؟**
-
 - كل يوم إلو قسم بنفس الترتيب: **الخلاصة ← الشرح ← المطبات ← الأسئلة ← اختبر حالك**.
 - أقسام **"اختبر حالك"** فيها الجواب مخبّى. حاول تجاوب بعقلك أول، وبعدين افتح الجواب.
 - بآخر الملف في **قاموس مصطلحات** بيكبر مع الأيام.
@@ -12,24 +10,21 @@
 ---
 
 ## الفهرس
-
-| اليوم                        | الموضوع                                                  | الحالة |
-| ---------------------------- | -------------------------------------------------------- | ------ |
-| [الأسبوع 1 · اليوم 1](#w1d1) | إنشاء المشروع، وهيكل `app/`، والـ Routing بالمجلدات      | ✅     |
-| [الأسبوع 1 · اليوم 2](#w1d2) | الـ Layouts، و`next/link`، و`next/font`                  | ✅     |
-| الأسبوع 1 · اليوم 3          | Server مقابل Client Components                           | ⏳     |
-| الأسبوع 1 · اليوم 4          | البيانات التجريبية والأنواع                              | ⏳     |
-| الأسبوع 1 · اليوم 5          | الـ Dynamic Routes و`generateStaticParams` و`notFound()` | ⏳     |
-| الأسبوع 1 · اليوم 6          | `loading` و`error` والـ Metadata و`next/image`           | ⏳     |
+| اليوم | الموضوع | الحالة |
+|---|---|---|
+| [الأسبوع 1 · اليوم 1](#w1d1) | إنشاء المشروع، وهيكل `app/`، والـ Routing بالمجلدات | ✅ |
+| [الأسبوع 1 · اليوم 2](#w1d2) | الـ Layouts، و`next/link`، و`next/font` | ✅ |
+| [الأسبوع 1 · اليوم 3](#w1d3) | Server مقابل Client Components ⭐ | ✅ |
+| الأسبوع 1 · اليوم 4 | البيانات التجريبية والأنواع | ⏳ |
+| الأسبوع 1 · اليوم 5 | الـ Dynamic Routes و`generateStaticParams` و`notFound()` | ⏳ |
+| الأسبوع 1 · اليوم 6 | `loading` و`error` والـ Metadata و`next/image` | ⏳ |
 
 ---
 
 <a id="w1d1"></a>
-
 ## الأسبوع 1 · اليوم 1: إنشاء المشروع والـ Routing بالمجلدات
 
 ### 🎯 الخلاصة بسطرين
-
 - بالـ **App Router**، **كل مجلد جوّا `app/` هو جزء من الرابط**، والملف `page.tsx` جوّاه هو يلي بيعرض الصفحة.
 - `layout.tsx` هو **الغلاف** يلي بيلف كل الصفحات، وهو البديل عن `index.html` تبع React العادي.
 
@@ -43,22 +38,21 @@ npx create-next-app@latest alnoor-institute
 
 اخترت **"No, customize settings"** مشان أشوف كل خيار وأفهمه:
 
-| الخيار           | اختياري           | ليش                                                         |
-| ---------------- | ----------------- | ----------------------------------------------------------- |
-| TypeScript       | ✅                | أساس الخطة                                                  |
-| Linter           | ESLint            | الأشهر، ومع قواعد Next الجاهزة                              |
-| React Compiler   | ❌                | منحكي فيه بأسبوع الأداء                                     |
-| Tailwind CSS     | ✅                | الستاك تبعي                                                 |
-| `src/` directory | ❌                | بنية أبسط: `app/` على الجذر                                 |
-| Cache Components | ❌                | نظام caching جديد. الكورس والخطة ماشيين على الطريقة العادية |
-| Import alias     | `@/*` (الافتراضي) | بكتب `@/lib/data` بدل `../../lib/data`                      |
-| AGENTS.md        | ✅                | تعليمات لأدوات الـ AI ليكتبوا Next.js حديث                  |
-| Agent feedback   | ❌                | telemetry، ما إلو علاقة بالمشروع                            |
+| الخيار | اختياري | ليش |
+|---|---|---|
+| TypeScript | ✅ | أساس الخطة |
+| Linter | ESLint | الأشهر، ومع قواعد Next الجاهزة |
+| React Compiler | ❌ | منحكي فيه بأسبوع الأداء |
+| Tailwind CSS | ✅ | الستاك تبعي |
+| `src/` directory | ❌ | بنية أبسط: `app/` على الجذر |
+| Cache Components | ❌ | نظام caching جديد. الكورس والخطة ماشيين على الطريقة العادية |
+| Import alias | `@/*` (الافتراضي) | بكتب `@/lib/data` بدل `../../lib/data` |
+| AGENTS.md | ✅ | تعليمات لأدوات الـ AI ليكتبوا Next.js حديث |
+| Agent feedback | ❌ | telemetry، ما إلو علاقة بالمشروع |
 
 > 💡 بنسخة 16، الـ **App Router** و**Turbopack** صاروا افتراضيين، وما عاد يسأل عنهم.
 
 بعدين:
-
 ```bash
 cd alnoor-institute
 npm run dev      # → http://localhost:3000
@@ -83,11 +77,11 @@ alnoor-institute/
 └── .gitignore            # بيتجاهل node_modules و .next و .env*
 ```
 
-| المجلد          | شو فيه                 | بيترفع على GitHub؟ |
-| --------------- | ---------------------- | ------------------ |
-| `node_modules/` | الـ packages المنزّلة  | ❌                 |
-| `.next/`        | ناتج البناء والـ cache | ❌                 |
-| `public/`       | صور وأيقونات ثابتة     | ✅                 |
+| المجلد | شو فيه | بيترفع على GitHub؟ |
+|---|---|---|
+| `node_modules/` | الـ packages المنزّلة | ❌ |
+| `.next/` | ناتج البناء والـ cache | ❌ |
+| `public/` | صور وأيقونات ثابتة | ✅ |
 
 ---
 
@@ -116,7 +110,6 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
 ```
 
 **شو لازم أتذكر:**
-
 - **`<html>` و`<body>` بينكتبوا هون بس**، وما بينكتبوا بأي صفحة.
 - **`metadata`** بدل ما أكتب `<head>` بإيدي، وNext بيحوّلها لـ tags.
 - **`LayoutProps<"/">`** هو type جاهز من Next بيعطي `children` نوعه الصح تلقائياً، فما في داعي أكتب `{ children: React.ReactNode }` بإيدي.
@@ -149,20 +142,18 @@ export default function AboutPage() {
 ```
 
 #### الأسماء المحجوزة
-
 Next ما بيتطلع على كل الملفات، بيتطلع على **أسماء معيّنة** بس:
 
-| الملف           | شغلته                             | منتعلمه    |
-| --------------- | --------------------------------- | ---------- |
-| `page.tsx`      | محتوى الصفحة، وبيخلّي المجلد رابط | اليوم 1 ✅ |
-| `layout.tsx`    | غلاف بيضل ثابت للصفحة وولادها     | اليوم 1–2  |
-| `loading.tsx`   | واجهة التحميل                     | اليوم 6    |
-| `error.tsx`     | واجهة الخطأ                       | اليوم 6    |
-| `not-found.tsx` | صفحة 404 مخصصة                    | اليوم 5    |
-| `route.ts`      | API endpoint بدل صفحة             | لاحقاً     |
+| الملف | شغلته | منتعلمه |
+|---|---|---|
+| `page.tsx` | محتوى الصفحة، وبيخلّي المجلد رابط | اليوم 1 ✅ |
+| `layout.tsx` | غلاف بيضل ثابت للصفحة وولادها | اليوم 1–2 |
+| `loading.tsx` | واجهة التحميل | اليوم 6 |
+| `error.tsx` | واجهة الخطأ | اليوم 6 |
+| `not-found.tsx` | صفحة 404 مخصصة | اليوم 5 |
+| `route.ts` | API endpoint بدل صفحة | لاحقاً |
 
 #### Colocation: ملفات جنب الصفحة بدون ما تصير روابط
-
 أي ملف **اسمه مش محجوز** بيتجاهله الـ routing، فبقدر حط مكوّنات خاصة بالصفحة جنبها:
 
 ```
@@ -172,26 +163,21 @@ app/courses/
 ```
 
 #### مجلد بدون `page.tsx`؟
-
 بيضل جزء من المسار، بس **ما بيصير رابط بحد ذاته**. يعني لو عملت `app/blog/` بدون `page.tsx`، فـ `/blog` بيعطي 404.
 
 #### رابط مش موجود
-
 `/xyz` ← Next بيعرض **صفحة 404 افتراضية** لحاله. وباليوم 5 منعمل وحدة خاصة فينا.
 
 ---
 
 ### 5. Fast Refresh (HMR)
-
 لما عدّلت الـ `h1` وحفظت، تغيّر **فوراً** بدون reload:
-
 - Next بيبدّل **الموديول يلي تغيّر بس**، وبيحافظ على الـ state.
 - لهيك بيطلع بالـ console: `[HMR] connected`.
 
 ---
 
 ### 6. Hydration (لمحة، ومنتعمق فيه باليوم 3)
-
 1. السيرفر بيبعت **HTML جاهز**.
 2. المتصفح بيعرضه فوراً.
 3. React بيشتغل و**بيربط الـ JS بالـ HTML الموجود**، وهاد اسمه **hydration**.
@@ -201,30 +187,29 @@ app/courses/
 ---
 
 ### 7. Conventional Commits
-
 الصيغة: `type: short description` (إنكليزي، وحرف صغير، وبدون نقطة بالآخر)
 
-| النوع      | إمتى                           | مثال                                              |
-| ---------- | ------------------------------ | ------------------------------------------------- |
-| `feat`     | ميزة جديدة                     | `feat: add navbar with active link`               |
-| `fix`      | تصليح bug                      | `fix: active link on nested routes`               |
-| `chore`    | إعداد أو صيانة                 | `chore: set up Next.js project with basic routes` |
-| `style`    | تنسيق كود بس                   | `style: format page files`                        |
-| `refactor` | إعادة كتابة بدون تغيير بالسلوك | `refactor: extract CourseCard component`          |
-| `docs`     | توثيق                          | `docs: add day 1 notes`                           |
+| النوع | إمتى | مثال |
+|---|---|---|
+| `feat` | ميزة جديدة | `feat: add navbar with active link` |
+| `fix` | تصليح bug | `fix: active link on nested routes` |
+| `chore` | إعداد أو صيانة | `chore: set up Next.js project with basic routes` |
+| `style` | تنسيق كود بس | `style: format page files` |
+| `refactor` | إعادة كتابة بدون تغيير بالسلوك | `refactor: extract CourseCard component` |
+| `docs` | توثيق | `docs: add day 1 notes` |
 
 ---
 
 ### ⚠️ مطبات وقعت فيها
 
-| المشكلة                                                                          | السبب                                                                                           | الحل                                                                                             |
-| -------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------ |
-| `npm install` علّق وما عم يزيد                                                   | النت بطيء، وNext تقيل (الـ SWC binary لحاله +100MB)                                             | الصبر، أو VPN، أو تغيير الـ DNS                                                                  |
-| `ETARGET: No matching version found for @typescript-eslint/eslint-plugin@8.74.0` | استعملت `--prefer-offline`، فاعتمد npm على **معلومات قديمة بالـ cache** ما بتعرف النسخة الجديدة | `npm install` عادي بدون `--prefer-offline`                                                       |
-| تحذير Hydration Mismatch على `<body>` فيه `cz-shortcut-listen="true"`            | إضافة **ColorZilla** عدّلت الـ HTML قبل ما يشتغل React، **مش غلط بالكود**                       | تجاهل، أو Incognito، أو `suppressHydrationWarning` على `<body>` (بيأثر على هالعنصر بس، مش ولاده) |
-| تحذير `Unknown at rule @theme` بـ `globals.css`                                  | VS Code ما بيعرف صيغة Tailwind 4                                                                | إضافة **Tailwind CSS IntelliSense**                                                              |
-| مربع أحمر بأول السطر                                                             | الـ indentation مش متناسق (إضافة indent-rainbow)                                                | `Shift+Alt+F` (Format Document)                                                                  |
-| مجلد جوّا مجلد (`Al-Noor-Institute/alnoor-institute`)                            | شغّلت الأمر من جوّا مجلد بنفس الاسم                                                             | انتبه من وين بتشغّل `create-next-app`                                                            |
+| المشكلة | السبب | الحل |
+|---|---|---|
+| `npm install` علّق وما عم يزيد | النت بطيء، وNext تقيل (الـ SWC binary لحاله +100MB) | الصبر، أو VPN، أو تغيير الـ DNS |
+| `ETARGET: No matching version found for @typescript-eslint/eslint-plugin@8.74.0` | استعملت `--prefer-offline`، فاعتمد npm على **معلومات قديمة بالـ cache** ما بتعرف النسخة الجديدة | `npm install` عادي بدون `--prefer-offline` |
+| تحذير Hydration Mismatch على `<body>` فيه `cz-shortcut-listen="true"` | إضافة **ColorZilla** عدّلت الـ HTML قبل ما يشتغل React، **مش غلط بالكود** | تجاهل، أو Incognito، أو `suppressHydrationWarning` على `<body>` (بيأثر على هالعنصر بس، مش ولاده) |
+| تحذير `Unknown at rule @theme` بـ `globals.css` | VS Code ما بيعرف صيغة Tailwind 4 | إضافة **Tailwind CSS IntelliSense** |
+| مربع أحمر بأول السطر | الـ indentation مش متناسق (إضافة indent-rainbow) | `Shift+Alt+F` (Format Document) |
+| مجلد جوّا مجلد (`Al-Noor-Institute/alnoor-institute`) | شغّلت الأمر من جوّا مجلد بنفس الاسم | انتبه من وين بتشغّل `create-next-app` |
 
 > 💡 **درس:** وقت يطلع error، **اقرا أول سطر `error` بتمعّن**. الـ `warn` الصفرا غالباً مش هي المشكلة.
 
@@ -250,41 +235,35 @@ app/courses/
 مجلد `courses/`، وجوّاه مجلد `web/`، وجوّاه `page.tsx`:
 `app/courses/web/page.tsx`
 (وباليوم 5 منتعلم كيف نعمل هالشي لكل الدورات بملف واحد بـ `[slug]`.)
-
 </details>
 
 <details>
 <summary>2. عملت <code>app/services/Services.tsx</code>. ليش <code>/services</code> بيعطي 404؟</summary>
 
 لأنو ما في `page.tsx` جوّا المجلد. الاسم `Services.tsx` مش محجوز، فـ Next بيتجاهله.
-
 </details>
 
 <details>
 <summary>3. بدي أضيف خط أو CSS يطبّق على كل الموقع. وين بحطه؟</summary>
 
 بـ `app/layout.tsx`، لأنو هو يلي بيلف كل الصفحات.
-
 </details>
 
 <details>
 <summary>4. ليش ما لازم أكتب <code>&lt;html&gt;</code> و<code>&lt;body&gt;</code> بـ <code>page.tsx</code>؟</summary>
 
 لأنهن موجودين بالـ root layout، والصفحة بتنحط جوّا `<body>` مكان `{children}`. لو كتبتهن بالصفحة كمان، بيصير عندي `<html>` جوّا `<html>`، وهاد HTML غلط وبيعمل hydration error.
-
 </details>
 
 <details>
 <summary>5. شو الفرق بين <code>.next/</code> و<code>public/</code>؟</summary>
 
 `.next/` ناتج البناء، بيتولّد تلقائياً وما بيترفع على GitHub. أما `public/` فملفات ثابتة أنا بحطها (صور، وأيقونات)، وبتترفع، وبوصلها من الرابط مباشرة: `public/logo.png` ← `/logo.png`.
-
 </details>
 
 ---
 
 ### 📚 للقراءة والمراجعة
-
 - [Next.js Learn: Chapter 1 · Getting Started](https://nextjs.org/learn/dashboard-app/getting-started)
 - [Next.js Learn: Chapter 4 · Creating Layouts and Pages](https://nextjs.org/learn/dashboard-app/creating-layouts-and-pages)
 - [Docs: Project Structure](https://nextjs.org/docs/app/getting-started/project-structure) (فيه جدول كل الأسماء المحجوزة)
@@ -296,11 +275,9 @@ app/courses/
 ---
 
 <a id="w1d2"></a>
-
 ## الأسبوع 1 · اليوم 2: الـ Layouts، و`next/link`، و`next/font`
 
 ### 🎯 الخلاصة بسطرين
-
 - أي شي بحطه بالـ **layout** (Navbar وFooter) بيظهر بكل الصفحات **وبيضل ثابت**، وبس الـ `children` بيتبدّل.
 - **`Link`** بيعمل **client-side navigation**: بيجيب الجزء يلي تغيّر بس، بدون reload للصفحة كلها، عكس `<a>`.
 
@@ -315,13 +292,13 @@ import Link from "next/link";
 <a href="/about">About Us</a>         // ❌ full page reload
 ```
 
-|                                 | `<a>`                        | `Link`                                          |
-| ------------------------------- | ---------------------------- | ----------------------------------------------- |
-| شو بيطلب                        | صفحة HTML كاملة من جديد      | بس محتوى الصفحة الجديدة                         |
-| الـ layout                      | بينرسم من الصفر              | بيضل متل ما هو                                  |
-| الـ state (input، قائمة مفتوحة) | بيضيع                        | بيضل                                            |
-| الـ prefetch                    | ❌                           | ✅ بالـ production، أول ما يبيّن الرابط بالشاشة |
-| الشاشة                          | بترمش ويدور الـ refresh icon | انتقال فوري                                     |
+| | `<a>` | `Link` |
+|---|---|---|
+| شو بيطلب | صفحة HTML كاملة من جديد | بس محتوى الصفحة الجديدة |
+| الـ layout | بينرسم من الصفر | بيضل متل ما هو |
+| الـ state (input، قائمة مفتوحة) | بيضيع | بيضل |
+| الـ prefetch | ❌ | ✅ بالـ production، أول ما يبيّن الرابط بالشاشة |
+| الشاشة | بترمش ويدور الـ refresh icon | انتقال فوري |
 
 > 🧪 **التجربة يلي عملتها:** بدّلت رابط لـ `<a>` وراقبت، فصار في **refresh كامل**. أما مع `Link` فما في شي.
 
@@ -350,7 +327,6 @@ alnoor-institute/
 - **فصلت `Logo`** لأنو مستعمل بمكانين، فبعدّله مرة وحدة بس.
 
 #### الـ layout بعد اليوم
-
 ```tsx
 // app/layout.tsx
 <body className="min-h-full flex flex-col">
@@ -361,7 +337,6 @@ alnoor-institute/
 ```
 
 #### الـ Footer لتحت (Sticky Footer)
-
 - الـ `<body>` عنده `min-h-full flex flex-col`، يعني عمود طوله عالأقل طول الشاشة.
 - الـ `<main>` عليه **`flex-1`**، يعني ياخد **كل المساحة الباقية**.
 - فالـ Footer بينزل لتحت حتى لو الصفحة فاضية.
@@ -376,7 +351,6 @@ alnoor-institute/
 > You're importing a module that depends on `usePathname` into a React Server Component module. This API is only available in Client Components.
 
 **ليش؟**
-
 - كل component بالـ App Router هو **Server Component افتراضياً**.
 - `usePathname` hook بيشتغل **بالمتصفح بس**.
 - فلازم الملف يكون **Client Component** بـ `"use client"` بأول سطر.
@@ -421,12 +395,12 @@ export default function NavLink({ href, label }: NavItem) {
 
 **ليش الشرط هيك؟** جرّبت 3 محاولات قبل ما يزبط:
 
-| المحاولة                                                         | المشكلة                                                                                        |
-| ---------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- |
-| `pathname.includes(href)`                                        | `"/about".includes("/")` ← true، فـ **Home دايماً active**. وكمان `/my-courses` بيفعّل Courses |
-| `href.startsWith(pathname)`                                      | **مقلوب**: بالرئيسية `"/about".startsWith("/")` ← true، فكل الروابط active                     |
-| `pathname.startsWith(href)`                                      | أحسن، بس لسا `"/about".startsWith("/")` ← true، فـ Home دايماً active                          |
-| ✅ `href === "/" ? pathname === "/" : pathname.startsWith(href)` | Home **مطابقة كاملة**، والباقي `startsWith`، فـ `/courses/web` بيفعّل Courses                  |
+| المحاولة | المشكلة |
+|---|---|
+| `pathname.includes(href)` | `"/about".includes("/")` ← true، فـ **Home دايماً active**. وكمان `/my-courses` بيفعّل Courses |
+| `href.startsWith(pathname)` | **مقلوب**: بالرئيسية `"/about".startsWith("/")` ← true، فكل الروابط active |
+| `pathname.startsWith(href)` | أحسن، بس لسا `"/about".startsWith("/")` ← true، فـ Home دايماً active |
+| ✅ `href === "/" ? pathname === "/" : pathname.startsWith(href)` | Home **مطابقة كاملة**، والباقي `startsWith`، فـ `/courses/web` بيفعّل Courses |
 
 > 💡 `aria-current="page"`: اللون بيبيّن للعين، أما هاد فبيبيّن لقارئ الشاشة إنو هي الصفحة الحالية.
 
@@ -460,9 +434,7 @@ export const navLinks: NavItem[] = [
 - **`NavLink` بياخد `NavItem` كـ props** بدل type مكرر، لأنو نفس الشكل.
 
 #### Props أو import مباشر؟
-
 بالأول مررت `navLinks` من الـ layout كـ props، وهاد كمان صح، بس:
-
 - لازم اكتب type للـ props، وإلا بيطلع `Binding element 'links' implicitly has an 'any' type`.
 - بما إنو البيانات ثابتة وبملف مشترك، **الـ import المباشر أبسط**، والـ layout بيضل نظيف.
 
@@ -472,11 +444,11 @@ export const navLinks: NavItem[] = [
 
 متل `page.tsx`، في أسماء ملفات Next بيلقطها لحاله وبيضيف الـ `<link>` بالـ `<head>`:
 
-| الملف (جوّا `app/`)     | شغلته                                         |
-| ----------------------- | --------------------------------------------- |
-| `favicon.ico`           | أيقونة التاب (الصيغة القديمة)                 |
+| الملف (جوّا `app/`) | شغلته |
+|---|---|
+| `favicon.ico` | أيقونة التاب (الصيغة القديمة) |
 | `icon.svg` / `icon.png` | أيقونة التاب (الأحدث، بدّلت فيها الـ favicon) |
-| `apple-icon.png`        | الأيقونة لما حدا يضيف الموقع لشاشة الآيفون    |
+| `apple-icon.png` | الأيقونة لما حدا يضيف الموقع لشاشة الآيفون |
 
 - **الأسماء لازم تكون بالضبط هيك**: `favicon.svg` أو `apple-touch-icon.png` ما بيشتغلوا.
 - إذا ضلّت الأيقونة القديمة ظاهرة: `Ctrl+Shift+R`، لأنو المتصفح بيعمل cache للـ favicon بقوة.
@@ -505,18 +477,15 @@ const geistSans = Geist({
 ```
 
 **شو بيعمل `next/font`؟**
-
 - بينزّل الخط **وقت الـ build** وبيستضيفه مع الموقع، فما في طلب لـ Google وقت ما المستخدم يفتح الصفحة.
 - بيمنع الـ **layout shift** يلي بيصير لما الخط يحمّل متأخر وتتغيّر أحجام النصوص.
 
 **🕵️ الاكتشاف:** Geist **ما كان مطبّق أصلاً**! بالـ DevTools ← Computed ← `font-family` طلع Arial، والسبب سطر بآخر `globals.css` (موجود بالـ template الافتراضي):
-
 ```css
 body {
   font-family: Arial, Helvetica, sans-serif; /* overrides Geist! */
 }
 ```
-
 **الحل:** حذفته، فصار Tailwind يطبّق `font-sans` (يعني Geist) تلقائياً.
 
 > 💡 **درس:** لا تفترض إنو الشي شغّال. **تحقق بالـ DevTools** (Computed).
@@ -524,34 +493,31 @@ body {
 ---
 
 ### 8. Metadata بسيطة
-
 ```tsx
 export const metadata: Metadata = {
   title: "Al-Noor Institute",
-  description:
-    "Al-Noor Training Institute — language, programming and professional skills courses.",
+  description: "Al-Noor Training Institute — language, programming and professional skills courses.",
 };
 ```
-
 بتغيّر اسم التاب فوراً. والعنوان الخاص لكل صفحة (`Courses | Al-Noor Institute`) والـ Open Graph منعملهن باليوم 6.
 
 ---
 
 ### ⚠️ مطبات وقعت فيها
 
-| المشكلة                                                | السبب                                                                  | الحل                                                 |
-| ------------------------------------------------------ | ---------------------------------------------------------------------- | ---------------------------------------------------- |
-| `*:dark:bg-zinc-900` ما طبّق عالـ header               | الـ `*:` بـ Tailwind 4 معناها **"عالولاد المباشرين"**، مش عالعنصر نفسه | `dark:bg-zinc-900` بدون `*:`                         |
-| النص بيختفي بالـ hover                                 | `hover:text-zinc-900/20` = opacity **20%**                             | لون أغمق بدل الشفافية                                |
-| `justify-between` ما عمل شي                            | العنصر إلو **ولد واحد بس**                                             | حطه عالعنصر يلي فيه الولدين (الـ `nav`)              |
-| Home active بكل الصفحات                                | `includes` أو `startsWith` مع `"/"`                                    | مطابقة كاملة لـ `"/"`                                |
-| `usePathname` عطى Build Error                          | استعملته بـ Server Component                                           | `"use client"` بـ component صغير لحاله               |
-| `Binding element 'links' implicitly has an 'any' type` | props بدون type                                                        | type للـ props، أو import مباشر بدل props            |
-| مسافة زيادة بالـ HTML                                  | `<main> {children}</main>`: الـ JSX بيحسب المسافة نص                   | `<main>{children}</main>`                            |
-| رابط كبير بنص سطر الـ copyright                        | حطيت `<Logo />` (وهو `Link` كبير) جوّا الـ `<p>`                       | اسم المعهد كنص عادي                                  |
-| `max-[860px]:` / `max-md:`                             | طريقة **desktop-first**، وTailwind مبني على **mobile-first**           | شكل الموبايل بدون prefix، وبعدين `md:` و`lg:` للأكبر |
-| الخط Arial مش Geist                                    | `font-family: Arial` بـ `globals.css` بيغطّي عليه                      | حذف السطر                                            |
-| `transition-all`                                       | بيراقب كل الخصائص بلا داعي                                             | `transition-colors` إذا اللون بس يلي بيتغيّر         |
+| المشكلة | السبب | الحل |
+|---|---|---|
+| `*:dark:bg-zinc-900` ما طبّق عالـ header | الـ `*:` بـ Tailwind 4 معناها **"عالولاد المباشرين"**، مش عالعنصر نفسه | `dark:bg-zinc-900` بدون `*:` |
+| النص بيختفي بالـ hover | `hover:text-zinc-900/20` = opacity **20%** | لون أغمق بدل الشفافية |
+| `justify-between` ما عمل شي | العنصر إلو **ولد واحد بس** | حطه عالعنصر يلي فيه الولدين (الـ `nav`) |
+| Home active بكل الصفحات | `includes` أو `startsWith` مع `"/"` | مطابقة كاملة لـ `"/"` |
+| `usePathname` عطى Build Error | استعملته بـ Server Component | `"use client"` بـ component صغير لحاله |
+| `Binding element 'links' implicitly has an 'any' type` | props بدون type | type للـ props، أو import مباشر بدل props |
+| مسافة زيادة بالـ HTML | `<main> {children}</main>`: الـ JSX بيحسب المسافة نص | `<main>{children}</main>` |
+| رابط كبير بنص سطر الـ copyright | حطيت `<Logo />` (وهو `Link` كبير) جوّا الـ `<p>` | اسم المعهد كنص عادي |
+| `max-[860px]:` / `max-md:` | طريقة **desktop-first**، وTailwind مبني على **mobile-first** | شكل الموبايل بدون prefix، وبعدين `md:` و`lg:` للأكبر |
+| الخط Arial مش Geist | `font-family: Arial` بـ `globals.css` بيغطّي عليه | حذف السطر |
+| `transition-all` | بيراقب كل الخصائص بلا داعي | `transition-colors` إذا اللون بس يلي بيتغيّر |
 
 ---
 
@@ -575,28 +541,24 @@ export const metadata: Metadata = {
 <summary>1. بدي رابط لموقع خارجي (متل GitHub). بستعمل <code>Link</code> ولا <code>&lt;a&gt;</code>؟</summary>
 
 `<a>` عادي، ومعه `target="_blank" rel="noopener noreferrer"` إذا بدي يفتح بتاب جديد. الـ `Link` للتنقّل **جوّا** الموقع.
-
 </details>
 
 <details>
 <summary>2. ليش ما حطيت <code>"use client"</code> عالـ <code>Navbar</code> كلو وخلصت؟</summary>
 
 لأنو كل شي جوّا Client Component بيروح JavaScript للمتصفح. الـ Logo والروابط الثابتة ما بيحتاجوا المتصفح، فعزلت الجزء يلي بيحتاج `usePathname` بس بـ `NavLink`. كل ما صغر الـ Client Component، كل ما صار الموقع أخف.
-
 </details>
 
 <details>
 <summary>3. انت بـ <code>/courses/web</code>. مين من الروابط بيكون active، وليش؟</summary>
 
 **Courses** بس، لأنو `"/courses/web".startsWith("/courses")` ← true. أما Home فبيحتاج مطابقة كاملة (`pathname === "/"`)، فلأ.
-
 </details>
 
 <details>
 <summary>4. الـ Footer طالع بنص الشاشة بصفحة قصيرة. شو الحل؟</summary>
 
 الـ `<body>` يكون `flex flex-col min-h-full`، والمحتوى ملفوف بـ `<main className="flex-1">`، فالـ main بياخد كل المساحة الباقية والـ Footer بينزل لتحت.
-
 </details>
 
 <details>
@@ -612,13 +574,11 @@ export const metadata: Metadata = {
 <summary>6. شو الفرق بين <code>*:dark:bg-zinc-900</code> و<code>dark:bg-zinc-900</code>؟</summary>
 
 `*:` بتطبّق الكلاس على **الولاد المباشرين** للعنصر. أما بدونها فعلى **العنصر نفسه**.
-
 </details>
 
 ---
 
 ### 📚 للقراءة والمراجعة
-
 - [Next.js Learn: Chapter 5 · Navigating Between Pages](https://nextjs.org/learn/dashboard-app/navigating-between-pages)
 - [Next.js Learn: Chapter 2 · CSS Styling](https://nextjs.org/learn/dashboard-app/css-styling)
 - [Next.js Learn: Chapter 3 · Optimizing Fonts and Images](https://nextjs.org/learn/dashboard-app/optimizing-fonts-images)
@@ -628,7 +588,6 @@ export const metadata: Metadata = {
 - [Docs: App Icons](https://nextjs.org/docs/app/api-reference/file-conventions/metadata/app-icons)
 
 **Commits اليوم:**
-
 - `feat: add navbar with active link`
 - `feat: add site icons`
 - `feat: add footer and shared nav links`
@@ -637,25 +596,335 @@ export const metadata: Metadata = {
 
 ---
 
+<a id="w1d3"></a>
+## الأسبوع 1 · اليوم 3: Server مقابل Client Components ⭐
+
+### 🎯 الخلاصة بسطرين
+- كل component بالـ App Router هو **Server Component افتراضياً**: بينرسم عالسيرفر و**ما بيبعت ولا سطر JS** للمتصفح.
+- `"use client"` منحطه **بس** لما الـ component بيحتاج شي موجود بالمتصفح (state، أو events، أو browser APIs)، و**بأصغر component ممكن**.
+
+---
+
+### 1. التجربة: وين عم يشتغل الكود فعلياً؟ 🧪
+
+حطيت `console.log` بالـ `Navbar` (Server) وبالـ `NavLink` (Client):
+
+| | بالـ refresh | بالتنقّل بـ `Link` |
+|---|---|---|
+| `Navbar rendered` | terminal ✅ (وبالمتصفح مع علامة **`Server`**، بالـ dev بس) | ❌ ما طلع أبداً |
+| `NavLink rendered` | terminal ✅ **و**متصفح ✅ | متصفح بس ✅ |
+
+**التفسير:**
+- **`Navbar`** بيشتغل **عالسيرفر بس**. وبالـ dev، Next بيعيد عرض logs السيرفر بالـ Console مع علامة `Server` مشان يريّحك. وبالتنقّل ما بينرسم لأنو جزء من الـ layout الثابت.
+- **`NavLink`** بينرسم **مرتين**:
+  1. **عالسيرفر** مشان يطلّع HTML جاهز (**SSR**)، فالمستخدم بيشوف الروابط فوراً.
+  2. **بالمتصفح** مشان الـ **hydration**، يعني يصير "حي".
+  - وبالتنقّل بيرجع ينرسم **بالمتصفح** لأنو `usePathname` تغيّر.
+- إذا شفت log **مرتين بالمتصفح**: هاد **StrictMode**، يعني React بيرسم مرتين عن قصد بالـ dev مشان يكشف الأخطاء.
+
+> 💡 **أهم فكرة باليوم:** "Client Component" **ما معناها "بالمتصفح بس"**. معناها **"كمان بالمتصفح"**: أول مرة بينرسم عالسيرفر كـ HTML، وبعدين بيتحوّل لـ JS حي.
+
+---
+
+### 2. المقارنة
+
+| | Server Component | Client Component |
+|---|---|---|
+| كيف بعرّفه؟ | الافتراضي، ما بتكتب شي | `"use client"` بأول سطر بالملف |
+| بينرسم عالسيرفر؟ | ✅ | ✅ (أول مرة، للـ HTML) |
+| بينرسم بالمتصفح؟ | ❌ | ✅ (hydration وكل تحديث) |
+| الـ JS تبعه بيروح للمتصفح؟ | ❌ | ✅ |
+| `useState` / `useEffect` / hooks | ❌ | ✅ |
+| `onClick` وباقي الـ events | ❌ | ✅ |
+| `window` / `localStorage` | ❌ | ✅ |
+| بيقدر يقرا بيانات مباشرة (ملف، DB) | ✅ (اليوم 4) | ❌ |
+
+---
+
+### 3. شو بيجبرني على `"use client"`؟
+
+| ✅ بيحتاج Client | ❌ ما بيحتاج Client |
+|---|---|
+| `useState`، `useEffect`، `usePathname`… | `Link` |
+| `onClick`، `onChange`، `onSubmit`… | `hover:` وأي حالة CSS (هاد CSS، مش JS) |
+| `window`، `document`، `localStorage` | أيقونات `lucide-react` |
+| | `map` على بيانات ثابتة |
+| | صور، ونصوص، وأقسام عرض |
+
+**أمثلة من المشروع:**
+- `NavLink` ← **`usePathname`**: لازم يعرف الرابط الحالي بالمتصفح ويتحدّث مع كل تنقّل. (**مش** لأنو "بينقّل"، فالـ `Link` بالـ Hero Server.)
+- `MobileMenu` ← **`useState`** (مفتوحة أو مسكّرة) و**`onClick`**.
+- `Hero` و`About` و`WhyUs` ← Server، مع إنو فيهن روابط وhover وأيقونات.
+
+---
+
+### 4. نمط الجزر (Islands) 🏝️
+
+```
+Navbar (Server)
+├── Logo (Server)
+├── NavLink × 4 (Client)          ← usePathname
+└── MobileMenu (Client)           ← useState + onClick
+    └── NavLink × 4 (Client)
+```
+
+- الـ **Server Component بيقدر يعرض Client Component** (الـ Navbar بيعرض `MobileMenu`).
+- كل شي **بتعمله import جوّا ملف Client بيصير Client كمان**، فلهيك منخلّي ملفات الـ Client صغيرة.
+- **ليش ما حطيت `"use client"` عالـ Navbar كلو؟** لأنو كل شي جوّا Client بيروح JS للمتصفح. الجزر الصغيرة = JS أقل = موقع أخف.
+
+---
+
+### 5. نقل أقسام من React (Vite) لـ Next
+
+| بـ Vite | بـ Next |
+|---|---|
+| `import heroImg from "../assets/hero.png"` ← **string** | الـ import بيرجّع **object** (`src`، `width`، `height`)، فـ `url(${img})` بيصير `url([object Object])` ❌ |
+| صور بـ `src/assets` | صور بـ **`public/images/`** و**بدون import**: `"/images/hero.png"` |
+| `<button>` للتنقّل | **`Link`** (إذا بينقلك لصفحة، فهو رابط مش زر) |
+| `id="home"` و`#home` للـ scroll | صفحات حقيقية |
+| `data-aos` | منشيلها، والأنيميشن بـ Motion بالأسبوع 3 |
+
+**قائمة التحويل:**
+- [ ] الصور بـ `public/`، بدون import، والمسار **بيبلّش بـ `/`**
+- [ ] شيل `data-aos` و`data-nav-theme` و`id` القديمة
+- [ ] أزرار التنقّل صارت `Link`، والصفحة **موجودة** (ما في روابط ميّتة)
+- [ ] المصفوفات برّا الـ JSX
+- [ ] `export default function`، والـ semantic صح (`section` للقسم)
+- [ ] افحص: في hooks؟ events؟ `window`؟ إذا لأ، فهو Server
+
+#### المسار لازم يبلّش بـ `/`
+| انت بـ | `src="images/about.png"` (نسبي) | `src="/images/about.png"` |
+|---|---|---|
+| `/` | `/images/about.png` ✅ (بالصدفة) | ✅ |
+| `/courses/web` | `/courses/images/about.png` ❌ 404 | ✅ |
+
+---
+
+### 6. قائمة الموبايل (`MobileMenu`)
+
+```tsx
+"use client";
+
+import { useState } from "react";
+import { Menu, X } from "lucide-react";
+
+export default function MobileMenu() {
+  const [isOpen, setIsOpen] = useState(false);
+
+  return (
+    <div className="md:hidden flex">
+      <button
+        className="p-2" // touch target ~44px
+        onClick={() => setIsOpen((prev) => !prev)} // functional update
+        aria-label={isOpen ? "Close menu" : "Open menu"} // icon-only button
+        aria-expanded={isOpen}
+      >
+        {isOpen ? <X /> : <Menu />}
+      </button>
+
+      {isOpen && (
+        <div
+          className="absolute top-full left-0 w-full z-50 ..." // header is "relative"
+          onClick={() => setIsOpen(false)} // event bubbling: any link click closes the menu
+        >
+          {/* NavLink × 4 */}
+        </div>
+      )}
+    </div>
+  );
+}
+```
+
+**أفكار مهمة:**
+- **القائمة ما كانت تتسكّر لحالها بعد التنقّل:** لأنو `MobileMenu` جزء من الـ **layout الثابت**، فالـ state تبعه **بيضل**. وهي نفس فكرة اليوم 2، بس هون الميزة صارت مشكلة 😅
+- **الحل بـ Event Bubbling:** الكبسة على أي `<a>` بتطلع لأهلها، فـ `onClick` واحد عالـ div بيكفي.
+- **ليش مش `useEffect` على `pathname`؟** بيشتغل، بس React بينصح **ما تستعمل `useEffect` مشان تزامن state مع state تاني**. الـ event handler أوضح.
+- **`setIsOpen((prev) => !prev)`:** لما الـ state الجديد بيعتمد على القديم، استعمل الـ function مشان دايماً تاخد آخر قيمة.
+- **`absolute top-full left-0 w-full`** عالقائمة، و**`relative`** عالـ `header`، فالقائمة بتنزل تحت الـ Navbar بعرض الشاشة.
+- **Responsive:** الروابط العادية `hidden md:flex`، والقائمة `md:hidden`.
+
+---
+
+### 7. بيانات فيها أيقونات
+
+```tsx
+import { GraduationCap, Award } from "lucide-react";
+import type { LucideIcon } from "lucide-react";
+
+type Reason = {
+  icon: LucideIcon; // the icon component itself, not <Icon />
+  title: string;
+  description: string;
+};
+
+const reasons: Reason[] = [
+  { icon: GraduationCap, title: "Expert Trainers", description: "..." },
+  { icon: Award, title: "Accredited Certificates", description: "..." },
+];
+
+// render
+{reasons.map((reason) => (
+  <div key={reason.title}>
+    <reason.icon className="w-full h-full" /> {/* or: const Icon = reason.icon */}
+  </div>
+))}
+```
+
+- **❌ مصفوفتين مربوطين بالـ index** (`icons[i]` و`reasons[i]`): أي تغيير بالترتيب بيخربط بدون error. وهي صارت فعلاً: RotateCcw لـ "Expert Trainers" 😄
+- **✅ object واحد** فيه كل شي، و`key` من قيمة فريدة (`title`) مش من الـ index.
+
+---
+
+### 8. البيانات لـ `lib/`، والأقسام عرض بس
+
+بآخر اليوم نقلت بيانات الأقسام من جوّا الـ components لـ `lib/`:
+
+```ts
+// lib/types.ts
+import type { LucideIcon } from "lucide-react";
+
+export type NavItem = { href: string; label: string };
+export type Reason = { icon: LucideIcon; title: string; description: string };
+export type Stat = { num: string; title: string };
+```
+
+```ts
+// lib/constants.ts
+import { Award, GraduationCap, Hammer, Users } from "lucide-react";
+import type { NavItem, Reason, Stat } from "./types";
+
+export const navLinks: NavItem[] = [/* ... */];
+export const stats: Stat[] = [/* Hero numbers */];
+export const reasons: Reason[] = [/* WhyUs items */];
+```
+
+```tsx
+// components/sections/WhyUs.tsx
+import { reasons } from "@/lib/constants";
+// ...render only, no data inside the component
+```
+
+**ليش؟**
+- **فصل البيانات عن العرض:** الـ component بيعرض بس، والبيانات بمكان واحد بتعدّلها بسهولة.
+- **الـ type بيحميك:** إذا كتبت `titel` بدل `title`، بيطلع خطأ أحمر فوراً بنفس السطر.
+- **نفس النمط رح نستعمله باليوم 4** للدورات (`Course` بـ `types.ts`، والبيانات بـ `lib/data.ts`)، وبالأسبوع 4 بتصير البيانات جاية من Supabase بدل الملف، والـ components ما بتتغيّر.
+- **الأيقونات بتنتقل مع البيانات:** الـ import تبعها صار بـ `constants.ts`، وبيضل بالـ component بس يلي بيستعمله مباشرة (متل `ArrowRight` بالـ Hero).
+
+---
+
+### ⚠️ مطبات وقعت فيها
+
+| المشكلة | السبب | الحل |
+|---|---|---|
+| الصورة ما بتبيّن (`url([object Object])`) | الـ import بـ Next بيرجّع object مش string | ملفات `public/` **ما بتنعمل import**، بتنكتب كمسار |
+| `import ... from "@/public/images/hero.png"` | نفس المشكلة | `"/images/hero.png"` |
+| `src="images/about.png"` | مسار نسبي، بينكسر بالصفحات الفرعية | `"/images/about.png"` |
+| `href="/book-session"` | صفحة مش موجودة = **رابط ميّت** | رابط لصفحة موجودة (`/contact`) |
+| `flex-shrink-0` ما عم يطبّق | **انحذف بـ Tailwind 4** | `shrink-0` |
+| أيقونات ما بتناسب المعنى | مصفوفتين مربوطين بالـ index من template قديم | object واحد لكل عنصر |
+| `key={index}` | بيعمل مشاكل لما الترتيب يتغيّر | قيمة فريدة (`title`، `href`) |
+| warning: `no-img-element` | ESLint تبع Next بينصح بـ `next/image` | مقبول هلق، ومنحله باليوم 6 |
+| إطار أبيض حوالين الـ Hero | `<main className="p-4">` بالـ layout | الـ padding جوّا الصفحات أو الأقسام، مش عالـ main |
+| القائمة طالعة جنب الزر | جوّا `flex` أفقي | `absolute top-full` مع `relative` عالـ header |
+| القائمة ما بتتسكّر بعد التنقّل | state الـ layout بيضل | `onClick` عالـ div الأب (bubbling) |
+| `z-99` | رقم غريب، بيصعّب التتبّع | القيم المعروفة: `z-10`…`z-50` |
+
+---
+
+### ❓ أسئلة اليوم
+
+**شو الشي يلي بيجبرك تكتب `"use client"`؟**
+
+**جوابي:** لما بدي اشتغل على شي لحظي بين الحالات وما إلو علاقة بالسيرفر، متل فتح وتسكير قائمة، أو لما بدي استعمل React hooks. يعني لما بدي حدث عالواجهة بيتطلب حالة بتتغيّر وتحديث فوري عالشاشة، فبخلّي هاد المكوّن Client وبربطه بأبوه.
+
+**التصحيح والإكمال:**
+- **الروابط ما صارت Client لأنها "بتنقّل"**، لأنو `Link` بالـ Hero والـ Logo Server. `NavLink` صار Client بسبب **`usePathname`**، لأنو لازم يعرف الرابط الحالي بالمتصفح.
+- **الأسباب التلاتة:** state أو hooks، وevent handlers (`onClick`)، وbrowser APIs (`window`، `localStorage`).
+- **ليش مش عالـ Navbar كلو؟** لأنو كل شي جوّا ملف Client بيروح JS للمتصفح، فمنحط `"use client"` **بأصغر component ممكن** (نمط الجزر).
+
+---
+
+### 🧠 اختبر حالك
+
+<details>
+<summary>1. component فيه <code>Link</code> و<code>hover:bg-blue-700</code> وأيقونة. بيحتاج <code>"use client"</code>؟</summary>
+
+**لأ.** الـ `Link` بيشتغل بالـ Server Components، و`hover:` هاد CSS، والأيقونة SVG عادي. ما في state ولا events ولا browser APIs.
+</details>
+
+<details>
+<summary>2. شفت <code>console.log</code> تبع Client Component بالـ terminal. كيف هيك وهو "client"؟</summary>
+
+لأنو الـ Client Component **كمان بينرسم عالسيرفر** أول مرة مشان يطلّع HTML جاهز (SSR)، وبعدين بينرسم بالمتصفح للـ hydration.
+</details>
+
+<details>
+<summary>3. ليش <code>import img from "@/public/hero.png"</code> وبعدين <code>url(${img})</code> ما بيشتغل؟</summary>
+
+لأنو الـ import بـ Next بيرجّع **object** (`{ src, width, height }`) مش string، فبيصير `url([object Object])`. ملفات `public/` بتنكتب كمسار: `"/hero.png"`.
+</details>
+
+<details>
+<summary>4. قائمة الموبايل بالـ layout ضلت مفتوحة بعد ما كبست رابط. ليش؟ وشو الحل؟</summary>
+
+لأنو الـ layout **ما بينرسم من جديد** بالتنقّل، فالـ state (`isOpen = true`) بيضل. الحل: `onClick={() => setIsOpen(false)}` عالـ div يلي حوالين الروابط، والكبسة بتوصله بالـ **event bubbling**.
+</details>
+
+<details>
+<summary>5. عندي صفحة كلها Server بس فيها زر "Add to favorites". شو بعمل؟</summary>
+
+ما بحوّل الصفحة كلها لـ Client. بعمل component صغير `FavoriteButton` فيه `"use client"` والـ `onClick`، وبعرضه جوّا الصفحة الـ Server (نمط الجزر).
+</details>
+
+<details>
+<summary>6. ليش <code>setIsOpen((prev) =&gt; !prev)</code> أحسن من <code>setIsOpen(!isOpen)</code>؟</summary>
+
+لأنو الـ function دايماً بتاخد **آخر قيمة فعلية** للـ state، حتى لو صار في أكتر من تحديث ورا بعض. أما `!isOpen` فبتاخد القيمة يلي كانت وقت آخر render.
+</details>
+
+---
+
+### 📚 للقراءة والمراجعة
+- [Next.js Learn: Chapter 7 · Fetching Data](https://nextjs.org/learn/dashboard-app/fetching-data) (قسم Server Components)
+- [Docs: Server and Client Components](https://nextjs.org/docs/app/getting-started/server-and-client-components) ⭐
+- [Docs: `use client`](https://nextjs.org/docs/app/api-reference/directives/use-client)
+- [React: You Might Not Need an Effect](https://react.dev/learn/you-might-not-need-an-effect)
+- [Lucide React](https://lucide.dev/guide/packages/lucide-react)
+
+**Commits اليوم:**
+- `feat: add hero, about and why-us sections`
+- `feat: add mobile menu`
+- `refactor: move section data to lib with types`
+- `docs: add day 3 notes`
+
+---
+
 ## 📖 قاموس المصطلحات
 
-| المصطلح                    | المعنى                                                                            |
-| -------------------------- | --------------------------------------------------------------------------------- |
-| **App Router**             | نظام الـ routing بمجلد `app/`: المجلدات هي الروابط                                |
-| **Route Segment**          | كل جزء من الرابط: `/courses/web` فيه segment‏ين، `courses` و`web`                 |
-| **Root Layout**            | `app/layout.tsx`، الغلاف الأساسي، وفيه `<html>` و`<body>`                         |
-| **Colocation**             | حط ملفات عادية (مكوّنات) جنب الصفحة بدون ما تصير روابط                            |
-| **Fast Refresh / HMR**     | تحديث الكود بالمتصفح فوراً بدون reload، مع الحفاظ على الـ state                   |
-| **Hydration**              | ربط React بالـ HTML يلي جاي جاهز من السيرفر                                       |
-| **Hydration Mismatch**     | الـ HTML بالمتصفح مختلف عن يلي بعته السيرفر                                       |
-| **Turbopack**              | الـ bundler السريع تبع Next، صار الافتراضي بنسخة 16                               |
-| **Metadata**               | معلومات الصفحة (title، وdescription، وog) بتنكتب كـ object بدل `<head>`           |
-| **Conventional Commits**   | صيغة موحّدة لرسائل الـ commit: `type: description`                                |
-| **Client-side Navigation** | التنقّل بين الصفحات بدون reload، والـ `Link` بيجيب الجزء يلي تغيّر بس             |
-| **Prefetch**               | تحميل الصفحة بالخلفية قبل ما تكبس عالرابط (بالـ production)                       |
-| **Server Component**       | الافتراضي بالـ App Router، بينرسم عالسيرفر وما بيبعت JS للمتصفح                   |
-| **Client Component**       | ملف بأولو `"use client"`، بيقدر يستعمل hooks وأحداث المتصفح                       |
-| **`usePathname`**          | hook من `next/navigation` بيرجّع المسار الحالي، وبيشتغل بالـ Client Components بس |
-| **`aria-current`**         | attribute بيقول لقارئ الشاشة إنو هاد العنصر هو الحالي (`"page"`)                  |
-| **Layout Shift**           | قفزة بالمحتوى لما شي يحمّل متأخر (خط، صورة)، و`next/font` بيمنعها للخطوط          |
-| **Mobile-first**           | بتكتب شكل الموبايل بدون prefix، وبتزيد `md:` و`lg:` للشاشات الأكبر                |
+| المصطلح | المعنى |
+|---|---|
+| **App Router** | نظام الـ routing بمجلد `app/`: المجلدات هي الروابط |
+| **Route Segment** | كل جزء من الرابط: `/courses/web` فيه segment‏ين، `courses` و`web` |
+| **Root Layout** | `app/layout.tsx`، الغلاف الأساسي، وفيه `<html>` و`<body>` |
+| **Colocation** | حط ملفات عادية (مكوّنات) جنب الصفحة بدون ما تصير روابط |
+| **Fast Refresh / HMR** | تحديث الكود بالمتصفح فوراً بدون reload، مع الحفاظ على الـ state |
+| **Hydration** | ربط React بالـ HTML يلي جاي جاهز من السيرفر |
+| **Hydration Mismatch** | الـ HTML بالمتصفح مختلف عن يلي بعته السيرفر |
+| **Turbopack** | الـ bundler السريع تبع Next، صار الافتراضي بنسخة 16 |
+| **Metadata** | معلومات الصفحة (title، وdescription، وog) بتنكتب كـ object بدل `<head>` |
+| **Conventional Commits** | صيغة موحّدة لرسائل الـ commit: `type: description` |
+| **Client-side Navigation** | التنقّل بين الصفحات بدون reload، والـ `Link` بيجيب الجزء يلي تغيّر بس |
+| **Prefetch** | تحميل الصفحة بالخلفية قبل ما تكبس عالرابط (بالـ production) |
+| **Server Component** | الافتراضي بالـ App Router، بينرسم عالسيرفر وما بيبعت JS للمتصفح |
+| **Client Component** | ملف بأولو `"use client"`، بيقدر يستعمل hooks وأحداث المتصفح |
+| **`usePathname`** | hook من `next/navigation` بيرجّع المسار الحالي، وبيشتغل بالـ Client Components بس |
+| **`aria-current`** | attribute بيقول لقارئ الشاشة إنو هاد العنصر هو الحالي (`"page"`) |
+| **Layout Shift** | قفزة بالمحتوى لما شي يحمّل متأخر (خط، صورة)، و`next/font` بيمنعها للخطوط |
+| **Mobile-first** | بتكتب شكل الموبايل بدون prefix، وبتزيد `md:` و`lg:` للشاشات الأكبر |
+| **SSR (Server-Side Rendering)** | رسم الـ component عالسيرفر لـ HTML جاهز، حتى الـ Client Components بتنرسم هيك أول مرة |
+| **Islands (نمط الجزر)** | صفحة Server فيها جزر Client صغيرة بس للأجزاء التفاعلية |
+| **Client Boundary** | الملف يلي فيه `"use client"`، وكل شي بيعمل import جوّاه بيصير Client كمان |
+| **Event Bubbling** | الحدث (متل الكبسة) بيطلع من العنصر لكل أهله، فبتقدر تلقطه بالأب |
+| **StrictMode** | بالـ dev، React بيرسم الـ components مرتين عن قصد مشان يكشف الأخطاء |
+| **Functional Update** | `setState((prev) => ...)`: تحديث الـ state بالاعتماد على آخر قيمة |
+| **`LucideIcon`** | type الأيقونة من `lucide-react`، لما تخزّن الأيقونة نفسها ببيانات |
