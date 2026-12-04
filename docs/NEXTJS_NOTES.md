@@ -15,7 +15,7 @@
 | [الأسبوع 1 · اليوم 1](#w1d1) | إنشاء المشروع، وهيكل `app/`، والـ Routing بالمجلدات | ✅ |
 | [الأسبوع 1 · اليوم 2](#w1d2) | الـ Layouts، و`next/link`، و`next/font` | ✅ |
 | [الأسبوع 1 · اليوم 3](#w1d3) | Server مقابل Client Components ⭐ | ✅ |
-| الأسبوع 1 · اليوم 4 | البيانات التجريبية والأنواع | ⏳ |
+| [الأسبوع 1 · اليوم 4](#w1d4) | البيانات التجريبية والأنواع | ✅ |
 | الأسبوع 1 · اليوم 5 | الـ Dynamic Routes و`generateStaticParams` و`notFound()` | ⏳ |
 | الأسبوع 1 · اليوم 6 | `loading` و`error` والـ Metadata و`next/image` | ⏳ |
 
@@ -899,6 +899,337 @@ import { reasons } from "@/lib/constants";
 
 ---
 
+<a id="w1d4"></a>
+## الأسبوع 1 · اليوم 4: البيانات التجريبية والأنواع
+
+### 🎯 الخلاصة بسطرين
+- الـ **Server Component** بيشتغل عالسيرفر **قبل** ما ينبعت الـ HTML، فبيقدر يقرا البيانات **مباشرة** (`import` من ملف، وبالأسبوع 4 `await` من Supabase)، والـ HTML بيوصل **والبيانات جوّاه**. ما في `useState` ولا `useEffect` ولا loading.
+- الـ **type** هو **عقد** البيانات: بيحدّد **الشكل** (شو الحقول وشو نوعها)، والـ **union** بيحدّد **القيم المسموحة**. بس ما بيفحص **المحتوى**.
+
+---
+
+### 1. العقد أول: تصميم الـ `Course` type
+
+قبل ما أكتب ولا دورة، صمّمت الـ type، وفكّرت بكل حقل **من زاوية شو رح نحتاج لقدّام**:
+
+```ts
+// lib/types.ts
+export type CourseCategory = "language" | "programming" | "professional";
+
+export type CourseLevel = "beginner" | "intermediate" | "advanced";
+
+export type Course = {
+  id: string;            // stable identity: favorites, cart, enrollments
+  slug: string;          // readable URL: /courses/web-development
+  category: CourseCategory;
+  level: CourseLevel;
+  image: string;         // path from public/, starts with "/"
+  title: string;
+  description: string;
+  price: number;         // number only, "$" is added when displaying
+  durationWeeks: number; // the unit lives in the field name
+};
+```
+
+| الحقل | ليش هيك؟ |
+|---|---|
+| `id` + `slug` | الأول هويّة ثابتة للكود، والتاني للرابط (القسم 2) |
+| `category` / `level` كـ union | فلاتر الأسبوع 2 (القسم 3) |
+| `price: number` | سلة الأسبوع 2 بتجمع الأسعار، و`"$149" + "$99"` بيعطي `"$149$99"` 😅 |
+| `durationWeeks: number` | `"8 weeks"` و`"2 months"` و`"6 wk"` ما بتنقارن ولا بتترتّب. والـ `duration: 8` لحالها غامضة (ساعات؟ أسابيع؟)، فالوحدة **باسم الحقل** |
+
+> 💡 **القاعدة:** خزّن البيانات **بأبسط شكل خام** (رقم، ومفتاح قصير)، والتنسيق (`$`، و`weeks`، و`"Professional Skills"`) **وقت العرض بس**.
+
+> 💡 **قيم الـ union حروف صغيرة وبدون مسافات**، لأنو بالأسبوع 2 رح تنحط بالرابط: `/courses?category=programming`.
+
+---
+
+### 2. `id` مقابل `slug` ⭐
+
+| | `id` | `slug` |
+|---|---|---|
+| مثال | `"c-04"` | `"web-development"` |
+| مين بيقراه؟ | الكود والـ DB | الإنسان، ومحركات البحث |
+| وين بينستعمل؟ | `key`، والمفضلة، والسلة، وجدول `enrollments` | الرابط `/courses/web-development` |
+| بيتغيّر؟ | **أبداً** | ممكن، إذا تغيّر اسم الدورة |
+
+**المثال:** طالب حط "Web Development" بالمفضلة (`localStorage`). بعد شهر تغيّر اسمها لـ "Front-End Development"، فالـ slug صار `front-end-development`.
+- لو المفضلة محفوظة بالـ **slug**، بتضيع الدورة من مفضلته.
+- لو محفوظة بالـ **id**، ما بيصير شي، لأنو `"c-04"` ما تغيّر.
+
+---
+
+### 3. ليش الـ union أحسن من `string`؟
+
+1. **بيمسك الغلطة بنفس السطر:** `category: "programing"` ← خط أحمر فوراً. ومع `string`، الدورة بتختفي من الفلتر بصمت.
+2. **الـ autocomplete:** بتكتب `category: "` والـ editor بيعرض القيم التلاتة.
+3. **ربط القيمة بالنص الظاهر بأمان** (بالـ `Record`، القسم 4).
+4. **فلاتر الأسبوع 2:** القيمة رح تجي من الرابط، وحدا ممكن يكتب `?category=xyz`. فالـ union هو **المرجع الوحيد** لشو القيم المسموحة، ومنتأكد منها بالـ narrowing قبل ما نفلتر.
+
+---
+
+### 4. `Record` للأسماء الظاهرة
+
+```ts
+// lib/constants.ts
+import type { CourseCategory } from "./types";
+
+export const categoryLabels: Record<CourseCategory, string> = {
+  language: "Languages",
+  programming: "Programming",
+  professional: "Professional Skills",
+};
+```
+
+- **`Record<CourseCategory, string>`** = object **لازم** يكون فيه مفتاح لكل قيمة بالـ union، وكل قيمة `string`.
+- لو بكرا ضفت `"design"` للـ union ونسيت تضيفها هون، **TypeScript بيعترض**. ومع object عادي، ما في شي بيذكّرك.
+
+**الوصول بمفتاح متغيّر = أقواس مربعة:**
+```ts
+categoryLabels[course.category]    // ✅ "Professional Skills"
+categoryLabels.course.category     // ❌ looks for a key literally named "course"
+categoryLabels([course.category])  // ❌ not a function, and [ ] here makes an array
+```
+
+---
+
+### 5. البيانات: `lib/data.ts`
+
+```ts
+// lib/data.ts
+import type { Course } from "./types";
+
+export const courses: Course[] = [
+  {
+    id: "c-01",
+    slug: "general-english",
+    category: "language",
+    level: "beginner",
+    image: "/images/education.png",
+    title: "General English",
+    description: "Build a solid foundation in speaking, listening, reading and writing...",
+    price: 99,
+    durationWeeks: 8,
+  },
+  // ... 9 courses: 3 per category, mixed levels
+];
+```
+
+- **`Course[]` صراحة:** إذا نسيت حقل أو غلطت باسمه، بيوقفني بنفس الـ object.
+- **وزّعت المستويات** بكل مسار، مشان فلتر المستوى بالأسبوع 2 يرجّع نتائج مختلفة.
+- **الصور مؤقتاً** صورة وحدة لكل مسار من `public/images/`، ومنرتّبها باليوم 6.
+
+> ⚠️ **الـ type بيفحص الشكل، مش المحتوى:** كتبت `title: "General"` بدل `"General English"`، وما كان في غير 5 دورات وما في ولا وحدة `advanced`، وTypeScript **ما اعترض أبداً**. ليش؟ لأنو `"General"` هو `string` صحيح، ومصفوفة فيها 5 عناصر هي `Course[]` صحيحة.
+
+---
+
+### 6. `CourseCard`
+
+```tsx
+// components/courses/CourseCard.tsx
+import Link from "next/link";
+import type { Course } from "@/lib/types";
+import { categoryLabels } from "@/lib/constants";
+
+type CourseCardProps = {
+  course: Course; // one prop holding the whole course
+};
+
+export default function CourseCard({ course }: CourseCardProps) {
+  return (
+    <article>
+      {/* <img> for now, next/image on day 6 */}
+      <img src={course.image} alt={course.title} />
+
+      <div>
+        <span>{categoryLabels[course.category]}</span>
+        <span>{course.level}</span>
+      </div>
+
+      <h2>{course.title}</h2>
+      <p>{course.description}</p>
+
+      <div>
+        <span>{course.durationWeeks} weeks</span>
+        <span>${course.price}</span> {/* "$" is plain text, not a template literal */}
+      </div>
+
+      <Link
+        href={`/courses/${course.slug}`}
+        aria-label={`Go to details for ${course.title}`} // starts with the visible text
+      >
+        Go to details
+      </Link>
+    </article>
+  );
+}
+```
+
+**أفكار مهمة:**
+- **Server Component:** ما فيها state ولا events ولا browser APIs، فالبطاقات التسعة بتوصل **HTML جاهز** بدون ولا سطر JS خاص فيها.
+- **prop واحد `course`** بدل ما أفرد 9 حقول: الاستعمال أوضح (`<CourseCard course={course} />`)، والـ type ما بيتكرّر.
+- **`<article>`:** محتوى مستقل بيعني شي لحالو. و**`<p>`** للوصف لأنو فقرة، مش `<span>` (للكلمات جوّا سطر).
+- **`${course.price}` بالـ JSX:** أي شي برّا `{}` هو نص، فالـ `$` نص عادي وبعده المتغيّر.
+- **نص الرابط لازم يكون مفهوم لحاله:** قارئ الشاشة بيعرض قائمة بكل الروابط، و"Go to details" تسع مرات ما بتفيد. الحل: `aria-label` فيه اسم الدورة، و**بيبلّش بنفس النص الظاهر** (Label in Name)، مشان يلي بيستعمل التحكم بالصوت يقدر يقول الكلام يلي شايفو.
+- **الرابط بيعطي 404 هلق**، وهاد مقصود: منبني `/courses/[slug]` باليوم 5.
+
+---
+
+### 7. صفحة `/courses`
+
+```tsx
+// app/courses/page.tsx
+import { courses } from "@/lib/data";
+import CourseCard from "@/components/courses/CourseCard";
+
+export default function CoursesPage() {
+  return (
+    <section className="p-4 flex flex-col gap-4">
+      <h1>Courses</h1>
+      <p>Explore our range of courses and find the perfect fit for your learning journey.</p>
+
+      <ul className="lg:grid-cols-4 md:grid-cols-3 sm:grid-cols-2 grid gap-4"> {/* lg:grid-cols-3 → 3×3 */}
+        {courses.map((course) => (
+          <li key={course.id}> {/* key on the element returned by map */}
+            <CourseCard course={course} />
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}
+```
+
+- **ما في `useState` ولا `useEffect` ولا loading:** `import` و`map` بس. هاد مفهوم اليوم كلّو.
+- **`key={course.id}`:** الهويّة الثابتة، مش الـ slug يلي ممكن يتغيّر.
+- **الـ `key` عالعنصر يلي الـ `map` بيرجّعه مباشرة:** لما لفّيت البطاقة بـ `<li>`، الـ `key` انتقل من `CourseCard` لعند الـ `<li>`.
+- **`<ul>` و`<li>`:** قارئ الشاشة بيقول "list, 9 items".
+- **الـ grid mobile-first:** بدون prefix عمود واحد، وبعدين `sm:` و`md:` و`lg:`. ومع 9 دورات، 3 أعمدة أحسن من 4 (4 + 4 + **1 لحالها**).
+
+---
+
+### 8. التجربة: وين جت البيانات؟ 🧪
+
+| | React (Vite) أو مشروع Firebase | Next (Server Component) |
+|---|---|---|
+| `Ctrl+U` (View Page Source) | `<div id="root"></div>` فاضي | `Database Design` وكل الدورات **جوّا الـ HTML** ✅ (لقيتها) |
+| DevTools ← Network ← Fetch/XHR | طلب لجلب البيانات | فاضي (ما في ولا طلب للدورات) |
+| بالكود | `useState` + `useEffect` + loading | `import` و`map` بس |
+| أول ما تفتح الصفحة | لحظة فاضية أو spinner، وبعدين المحتوى | المحتوى فوراً |
+
+> 💡 **بالأسبوع 4:** البيانات بتصير من Supabase، فالصفحة بتصير `async` وفيها `await`، بس **`CourseCard` ما بتتغيّر أبداً**. وهي فايدة فصل البيانات عن العرض.
+
+---
+
+### ⚠️ مطبات وقعت فيها
+
+| المشكلة | السبب | الحل |
+|---|---|---|
+| ما عرفت أكتب `CourseCategory` | نسيت إنو هو نفس `Status` بالـ Kanban | union of string literals: `"a" \| "b" \| "c"` |
+| `price: string` | السلة رح تجمع، و`"$149" + "$99"` بيلزق النصوص | `number`، والـ `$` وقت العرض |
+| `duration: string` | ما بينقارن ولا بيترتّب، والوحدة غامضة | `durationWeeks: number` |
+| `type CourseCardProps = {}` وعلقت | ما كان واضح إنو الـ props **object** إلو مفاتيح | `{ course: Course }` وفكّه بـ `({ course })` |
+| `categoryLabels([course.category])` | `( )` = استدعاء function، والـ object مش function. و`[ ]` جوّاها بتعمل مصفوفة | `categoryLabels[course.category]` |
+| `title: "General"` وما في `advanced` | TypeScript بيفحص الشكل، مش المحتوى | انتبه للمحتوى بعينك، وفكّر بالفلاتر |
+| الوصف بـ `<span>` | الـ span للكلمات جوّا سطر | `<p>` للفقرة |
+| "Go to details" تسع مرات | نص الرابط مش مفهوم لحاله | `aria-label` فيه اسم الدورة وبيبلّش بالنص الظاهر |
+| `key={course.slug}` | الـ slug ممكن يتغيّر | `key={course.id}` |
+| البطاقات بدون قائمة | ولاد مباشرين للـ `section` | `<ul>` و`<li>`، والـ `key` عالـ `<li>` |
+| `lg:grid-cols-4` مع 9 دورات | آخر سطر فيه بطاقة وحدة لحالها | `lg:grid-cols-3` |
+
+---
+
+### ❓ أسئلة اليوم
+
+**1. ليش ممكن نحتاج `id` و`slug` سوا؟**
+
+**جوابي:** الأول هو المعرّف الفريد، والتاني هو اسم الرابط، أو الشي يلي بيشوفه المستخدم نوعاً ما.
+
+**الإكمال:** والفرق الأهم إنو الـ `id` **ما بيتغيّر أبداً**، أما الـ `slug` فممكن يتغيّر إذا تغيّر اسم الدورة. لهيك منحفظ المفضلة والسلة والـ `key` بالـ `id`.
+
+**2. ليش الـ union أحسن من `string`؟**
+
+ما كنت متأكد من الجواب. **الخلاصة:** بيمسك الغلطات بنفس السطر، وبيعطي autocomplete، وبيخلّي `Record` يجبرني غطّي كل القيم، وهو المرجع الوحيد للقيم المسموحة لما بتجي من الرابط بفلاتر الأسبوع 2.
+
+**3. `CourseCard` Server ولا Client؟**
+
+**جوابي:** لا، ما في شي بحس بيخلّيها تكون client.
+
+**الإكمال:** صح، هي Server. ما فيها state ولا events ولا browser APIs، والـ `Link` والصورة و`categoryLabels` كلهن بيشتغلوا عالسيرفر.
+
+**4. سؤال اليوم: ليش الـ Server Component بيقدر يقرا البيانات مباشرة بدون `useEffect`؟**
+
+**جوابي:** لأنو عم تنرسم عالـ html مباشرة وما عاد بتنربط بالـ states تبع تطبيق الويب. ووظيفة `useEffect` هي مراقبة التغييرات والقيام بأحداث معيّنة عند هالتغييرات، وأكتر شي لما يتغيّر شي معيّن بيفرض تحديث بالواجهة.
+
+**التصحيح والإكمال:**
+- **الفكرة الأساسية هي "إمتى ووين":** الـ Server Component بيشتغل **عالسيرفر، قبل** ما ينبعت الـ HTML. فبيقدر يجيب البيانات (من ملف، أو بـ `await` من DB، لأنو بيقدر يكون `async`)، **ويستنّاها**، وبعدين يرسم. فالـ HTML بيطلع والبيانات جوّاه.
+- **`useEffect` بيشتغل بالمتصفح، بعد** ما الـ component ينرسم. فبالـ React العادي: رسم أول **فاضي** ← `useEffect` بيجيب البيانات ← `setState` ← رسم تاني بالبيانات. لهيك كنا نحتاج `useState` وloading.
+- **وصف `useEffect` الأدق:** مش "مراقبة التغييرات" بشكل عام، هو **مزامنة الـ component مع شي برّا React** (طلب لسيرفر، أو `localStorage`، أو timer) **بعد الرسم**. والـ Server Component ما عندو "بعد الرسم" أصلاً: بينرسم مرة وحدة عالسيرفر وخلص.
+- **وكمان:** السيرفر عندو وصول مباشر للملفات والـ DB والمفاتيح السرية، فما في داعي لـ API بالنص.
+
+---
+
+### 🧠 اختبر حالك
+
+<details>
+<summary>1. شلت <code>"professional"</code> من <code>CourseCategory</code>. شو بيصير؟</summary>
+
+أخطاء حمرا بـ `data.ts` عند كل دورة `category: "professional"` (3 دورات)، وبـ `categoryLabels` لأنو فيه مفتاح ما عاد موجود بالـ union. يعني TypeScript بيدلّك على **كل مكان** لازم يتعدّل.
+</details>
+
+<details>
+<summary>2. ليش السعر <code>number</code> مش <code>"$149"</code>؟</summary>
+
+لأنو السلة رح تجمع الأسعار وتقارنها، والنصوص بتنلزق (`"$149" + "$99"` = `"$149$99"`). منخزّن الرقم الخام، والـ `$` منضيفه وقت العرض.
+</details>
+
+<details>
+<summary>3. المفضلة محفوظة بالـ slug، والمعهد غيّر اسم دورة. شو بيصير؟</summary>
+
+الـ slug تغيّر، فالقيمة المحفوظة ما عادت تطابق ولا دورة، والدورة بتختفي من مفضلة الطالب. لهيك منحفظ بالـ `id` الثابت.
+</details>
+
+<details>
+<summary>4. شو الغلط بـ <code>categoryLabels.course.category</code>؟</summary>
+
+النقطة بتدوّر على مفتاح **اسمه حرفياً** `course`، وهو مش موجود. لما المفتاح جوّا متغيّر، منستعمل الأقواس المربعة: `categoryLabels[course.category]`.
+</details>
+
+<details>
+<summary>5. لفّيت كل <code>CourseCard</code> بـ <code>&lt;li&gt;</code>. وين بيروح الـ <code>key</code>؟</summary>
+
+عالـ `<li>`، لأنو هو العنصر يلي الـ `map` بيرجّعه مباشرة. React بيحتاج الـ `key` على الأخوة جوّا المصفوفة، مش على شي جوّاهن.
+</details>
+
+<details>
+<summary>6. كيف بتتأكد إنو البيانات جاية جاهزة من السيرفر؟</summary>
+
+`Ctrl+U` (View Page Source) ودوّر على اسم دورة: إذا موجود، فالـ HTML وصل والبيانات جوّاه. وبالـ Network ← Fetch/XHR ما في طلب لجلبها.
+</details>
+
+<details>
+<summary>7. بالأسبوع 4 البيانات بتصير من Supabase. شو بيتغيّر بـ <code>CourseCard</code>؟</summary>
+
+**ولا شي.** الصفحة بس بتصير `async` وبتعمل `await` للبيانات بدل الـ `import`، والبطاقة بتضل تاخد `course: Course` وتعرضه. وهي فايدة فصل البيانات عن العرض.
+</details>
+
+---
+
+### 📚 للقراءة والمراجعة
+- [Next.js Learn: Chapter 7 · Fetching Data](https://nextjs.org/learn/dashboard-app/fetching-data) (قسم Using Server Components to fetch data)
+- [Docs: Fetching Data](https://nextjs.org/docs/app/getting-started/fetching-data)
+- [TypeScript: Union Types](https://www.typescriptlang.org/docs/handbook/2/everyday-types.html#union-types)
+- [TypeScript: `Record<Keys, Type>`](https://www.typescriptlang.org/docs/handbook/utility-types.html#recordkeys-type)
+- [React: Rendering Lists (keys)](https://react.dev/learn/rendering-lists)
+- [WCAG: Label in Name](https://www.w3.org/WAI/WCAG22/Understanding/label-in-name.html)
+
+**Commits اليوم:**
+- `feat: add course types and mock data`
+- `feat: add courses page with course cards`
+- `docs: add day 4 notes`
+
+---
+
 ## 📖 قاموس المصطلحات
 
 | المصطلح | المعنى |
@@ -928,3 +1259,11 @@ import { reasons } from "@/lib/constants";
 | **StrictMode** | بالـ dev، React بيرسم الـ components مرتين عن قصد مشان يكشف الأخطاء |
 | **Functional Update** | `setState((prev) => ...)`: تحديث الـ state بالاعتماد على آخر قيمة |
 | **`LucideIcon`** | type الأيقونة من `lucide-react`، لما تخزّن الأيقونة نفسها ببيانات |
+| **Mock Data (بيانات تجريبية)** | بيانات وهمية بملف (`lib/data.ts`) مكان الـ DB لحد ما نربطه |
+| **Union of Literals** | type بيقبل قيم محددة بس: `"beginner" \| "intermediate" \| "advanced"` |
+| **Slug** | نسخة مقروءة من الاسم للرابط: `web-development` |
+| **`Record<K, V>`** | object لازم يكون فيه مفتاح لكل قيمة بـ `K`، وكل قيمة من نوع `V` |
+| **Bracket Notation** | الوصول لمفتاح جوّا متغيّر: `obj[key]` بدل `obj.key` |
+| **Semantic HTML** | الـ tag يلي بيعبّر عن المعنى: `article` للبطاقة، و`ul`/`li` للقائمة، و`p` للفقرة |
+| **`aria-label`** | النص يلي بيقراه قارئ الشاشة بدل النص الظاهر |
+| **Label in Name** | الـ `aria-label` لازم يبلّش بنفس النص الظاهر، مشان التحكم بالصوت |
