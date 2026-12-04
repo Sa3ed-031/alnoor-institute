@@ -7,7 +7,6 @@ import type { NavItem } from "@/lib/types";
 export default function NavLink({ href, label }: NavItem) {
   const pathname = usePathname();
   const isActive = href === "/" ? pathname === "/" : pathname.startsWith(href);
-  console.log("NavLink rendered", { href, label, pathname, isActive });
 
   return (
     <Link
