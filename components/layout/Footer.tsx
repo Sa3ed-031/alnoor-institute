@@ -7,7 +7,7 @@ export default function Footer() {
 
   return (
     <footer className="px-4 py-3 text-sm flex max-md:flex-col items-center justify-between gap-4 border-t border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-900">
-      <div className="max-md:w-full flex items-center justify-between gap-4">
+      <div className="max-md:w-full max-sm:flex-col flex items-center justify-between gap-4">
         <Logo />
         <div className="flex items-center gap-4">
           {navLinks.map((link) => (

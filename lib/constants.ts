@@ -1,6 +1,6 @@
 import { Award, GraduationCap, Hammer, Users } from "lucide-react";
 
-import type { NavItem, Reason, Stat } from "./types";
+import type { CourseCategory, NavItem, Reason, Stat } from "./types";
 
 export const navLinks: NavItem[] = [
   { href: "/", label: "Home" },
@@ -54,3 +54,9 @@ export const reasons: Reason[] = [
       "Apply what you learn through real projects and exercises that build practical, job-ready skills.",
   },
 ];
+
+export const categoryLabels: Record<CourseCategory, string> = {
+  language: "Languages",
+  programming: "Programming",
+  professional: "Professional Skills",
+};
