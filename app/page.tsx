@@ -1,7 +1,13 @@
+import About from "@/components/sections/About";
+import Hero from "@/components/sections/Hero";
+import WhyUs from "@/components/sections/WhyUs";
+
 export default function Home() {
   return (
-    <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-      Al-Noor Institute
-    </h1>
+    <>
+      <Hero />
+      <About />
+      <WhyUs />
+    </>
   );
 }
