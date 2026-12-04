@@ -1,31 +1,4 @@
-import { GraduationCap, Award, Users, Hammer } from "lucide-react";
-
-const reasons = [
-  {
-    icon: GraduationCap,
-    title: "Expert Trainers",
-    description:
-      "Learn from certified trainers with years of teaching and industry experience in their fields.",
-  },
-  {
-    icon: Award,
-    title: "Accredited Certificates",
-    description:
-      "Receive accredited certificates that strengthen your CV and are trusted by employers.",
-  },
-  {
-    icon: Users,
-    title: "Small Classes",
-    description:
-      "With a maximum of 12 students per class, every learner gets personal attention and support.",
-  },
-  {
-    icon: Hammer,
-    title: "Hands-On Projects",
-    description:
-      "Apply what you learn through real projects and exercises that build practical, job-ready skills.",
-  },
-];
+import { reasons } from "@/lib/constants";
 
 export default function WhyUs() {
   return (

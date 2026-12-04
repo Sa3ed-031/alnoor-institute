@@ -1,24 +1,6 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-
-const numbers = [
-  {
-    num: "3,000+",
-    title: "Students",
-  },
-  {
-    num: "40+",
-    title: "Trainers",
-  },
-  {
-    num: "60+",
-    title: "Courses",
-  },
-  {
-    num: "95%",
-    title: "Success Rate",
-  },
-];
+import { stats } from "@/lib/constants";
 
 export default function Hero() {
   return (
@@ -55,16 +37,16 @@ export default function Hero() {
         </div>
 
         <div className="md:grid-cols-4 sm:gap-4 w-full mx-auto grid grid-cols-2 gap-3">
-          {numbers.map((item) => (
+          {stats.map((stat) => (
             <div
-              key={item.title}
+              key={stat.title}
               className="sm:p-4 p-3 text-center flex flex-col gap-1 rounded-xl backdrop-blur-sm bg-white/5"
             >
               <div className="sm:text-2xl text-xl font-bold text-white">
-                {item.num}
+                {stat.num}
               </div>
               <div className="sm:text-sm text-xs text-gray-300">
-                {item.title}
+                {stat.title}
               </div>
             </div>
           ))}
