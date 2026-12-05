@@ -110,3 +110,7 @@ export const courses: Course[] = [
     durationWeeks: 6,
   },
 ];
+
+export function getCourseBySlug(slug: string): Course | undefined {
+  return courses.find((course) => course.slug === slug);
+}
