@@ -1,5 +1,4 @@
 import { Award, GraduationCap, Hammer, Users } from "lucide-react";
-
 import type { CourseCategory, NavItem, Reason, Stat } from "./types";
 
 export const navLinks: NavItem[] = [

@@ -1,26 +1,23 @@
 import { reasons } from "@/lib/constants";
+import Container from "@/components/ui/Container";
 
 export default function WhyUs() {
   return (
-    <section className="lg:py-20 md:py-16 sm:px-6 px-4 py-12 bg-white">
-      <div className="sm:gap-8 max-w-6xl flex flex-col gap-6 mx-auto">
-        <div className="text-center flex flex-col gap-1">
-          <p className="sm:text-base text-sm text-gray-400">Our Strengths</p>
+    <section className="lg:py-20 md:py-16 py-12 bg-white">
+      <Container className="sm:gap-8 flex flex-col gap-6">
+        <div className="flex flex-col gap-1 text-center">
+          <p className="sm:text-base text-sm text-gray-500">Our Strengths</p>
           <h2 className="lg:text-5xl sm:text-4xl text-3xl font-extrabold text-gray-900">
             Why Choose Al-Noor
           </h2>
         </div>
 
-        <div className="lg:gap-16 md:gap-8 md:grid-cols-2 sm:gap-6 grid grid-cols-1 gap-4">
+        <ul className="lg:gap-16 md:grid-cols-2 md:gap-8 sm:gap-6 grid grid-cols-1 gap-4">
           {reasons.map((reason) => (
-            <div
-              key={reason.title}
-              className="md:gap-4 sm:gap-6 flex items-start gap-4"
-            >
-              <div className="lg:w-20 lg:h-20 sm:w-16 sm:h-16 sm:p-4 w-12 h-12 p-3 flex shrink-0 items-center justify-center rounded-full text-white bg-blue-600">
-                <div className="sm:w-8 sm:h-8 w-6 h-6">
-                  <reason.icon className="w-full h-full" />
-                </div>
+            <li key={reason.title} className="sm:gap-6 flex items-start gap-4">
+              {/* fixed-size circle, icon centered by flex */}
+              <div className="lg:w-20 lg:h-20 sm:w-16 sm:h-16 w-12 h-12 flex shrink-0 items-center justify-center rounded-full text-white bg-blue-600">
+                <reason.icon className="sm:w-8 sm:h-8 w-6 h-6" />
               </div>
               <div className="flex flex-col gap-1">
                 <h3 className="sm:text-xl text-lg font-semibold text-gray-900">
@@ -30,10 +27,10 @@ export default function WhyUs() {
                   {reason.description}
                 </p>
               </div>
-            </div>
+            </li>
           ))}
-        </div>
-      </div>
+        </ul>
+      </Container>
     </section>
   );
 }

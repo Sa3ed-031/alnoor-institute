@@ -3,6 +3,9 @@
 :root {
   --background: #ffffff;
   --foreground: #171717;
+
+  /* single source of truth */
+  --navbar-height: 3.5rem;
 }
 
 @theme inline {
