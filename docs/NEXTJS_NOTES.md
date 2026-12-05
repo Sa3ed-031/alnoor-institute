@@ -1230,6 +1230,62 @@ export default function CoursesPage() {
 
 ---
 
+### ➕ إضافة بعد اليوم 4: `Container` مشترك وعرض موحّد للأقسام
+
+**ليش؟** طلع **scroll أفقي** (شريط أسود عاليمين)، وعلى 2560px الأقسام صارت ممطوطة والمستطيل الأزرق بالـ About انفصل عن الصورة. وAbout كان فيه `xl:px-32` وWhyUs لأ، فعلى 1280px ما كانوا يتصفّوا.
+
+```tsx
+// components/ui/Container.tsx
+type ContainerProps = {
+  children: React.ReactNode;
+  className?: string;
+};
+
+export default function Container({ children, className = "" }: ContainerProps) {
+  return (
+    <div className={`lg:px-8 sm:px-6 w-full max-w-6xl px-4 mx-auto ${className}`}>
+      {children}
+    </div>
+  );
+}
+```
+
+```tsx
+// every section
+<section className="lg:py-20 py-12 bg-white">       {/* what differs: background + vertical padding */}
+  <Container className="lg:grid-cols-2 grid gap-8"> {/* layout only */}
+    ...
+  </Container>
+</section>
+```
+
+| بيضل عالـ `section` (بيختلف بين الأقسام) | بالـ `Container` (لازم يكون نفسه بكل مكان) |
+|---|---|
+| الخلفية، والـ `py`، والـ border، وطبقات الخلفية الـ `absolute` | الـ `px`، والتوسيط، والـ `max-w-6xl` |
+
+**أفكار مهمة:**
+- **الفايدة مش بعدد العناصر**، بإنو الجزء يلي لازم ما يختلف صار بمكان واحد، فما بيقدر "ينحرف" قسم عن التاني.
+- **`mx-auto` استثناء من قاعدة "بدون margin":** القاعدة هدفها المسافات بين العناصر (`gap`)، وهون هو **توسيط**. والبديل كان div زيادة بـ `flex justify-center`.
+- **`className` كـ prop:** Tailwind بيدوّر على الكلاسات **كنص كامل**، فـ `` `grid-cols-${n}` `` ما بيشتغل. اكتب الكلاس كامل دايماً.
+- **الـ Container Server ولا Client؟ حسب مين بيعمله import:** بالأقسام Server، وبالـ `MobileMenu` (ملف `"use client"`) صار Client. **أما تمرير Client Component كـ `children` فما بيحوّل الأب لـ Client.**
+- **طول الـ Hero:** `min-h-[min(calc(100svh-var(--navbar-height)),56rem)]` = طول الشاشة تحت الـ Navbar، بس بحد أقصى. و`svh` بدل `vh` مشان شريط العنوان بالموبايل. وطول الـ Navbar متغيّر CSS واحد (`--navbar-height`) بدل رقم سحري، و`h-(--navbar-height)` صيغة Tailwind 4 المختصرة.
+- **المستطيل الأزرق بالـ About:** صار جوّا `div` بـ `relative` **قد الصورة بالضبط**، فبيلحقها. والصورة `relative` مشان تنرسم فوقه (`-z-10` بيبعته ورا خلفية الـ section فبيختفي).
+- **`absolute top-full` بيغطّي الـ `border-b` تبع الأب:** المكان بيتحسب من حافة الـ **padding**، مش الـ border. لهيك `border-y` عالقائمة الموبايل صح.
+- **`<nav>` تنين بالصفحة** ← `aria-label="Main"` و`aria-label="Footer"`.
+- **الـ Footer صار mobile-first** (شلنا `max-md:` و`max-sm:`).
+
+| المشكلة | السبب | الحل |
+|---|---|---|
+| scroll أفقي وشريط أسود | عنصر أعرض من الشاشة (كان `container` مع كلاسات تانية)، والأسود هو خلفية الـ `body` بالـ dark mode من `globals.css` | لاقي العنصر بالـ DevTools، وما تخبّيه بـ `overflow-x-hidden` |
+| أقسام ممطوطة على 2560 | ما في عرض أقصى | `max-w-6xl` بالـ Container |
+| الـ div الداخلي أضيق من المتوقع | جوّا `flex` بياخد عرض محتواه | `w-full` مع `max-w` |
+| padding مضاعف | نسيت شيل الـ `px` من الـ section بعد الـ Container | الـ section: `py` وخلفية بس |
+| `3.3rem` بالـ Hero | رقم محسوب من طول الـ Navbar، بيخرب إذا تغيّر | متغيّر CSS واحد |
+
+**Commit:** `refactor: add shared container for consistent section widths`
+
+---
+
 ## 📖 قاموس المصطلحات
 
 | المصطلح | المعنى |
@@ -1267,3 +1323,6 @@ export default function CoursesPage() {
 | **Semantic HTML** | الـ tag يلي بيعبّر عن المعنى: `article` للبطاقة، و`ul`/`li` للقائمة، و`p` للفقرة |
 | **`aria-label`** | النص يلي بيقراه قارئ الشاشة بدل النص الظاهر |
 | **Label in Name** | الـ `aria-label` لازم يبلّش بنفس النص الظاهر، مشان التحكم بالصوت |
+| **Container** | component بيوحّد الـ padding الأفقي والتوسيط والعرض الأقصى لكل الأقسام |
+| **`svh`** | طول الشاشة الصغير (مع شريط العنوان بالموبايل)، أدق من `vh` |
+| **Horizontal Overflow** | عنصر أعرض من الشاشة، بيعمل scroll أفقي |
