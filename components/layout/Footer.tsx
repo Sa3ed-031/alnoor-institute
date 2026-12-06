@@ -7,7 +7,7 @@ export default function Footer() {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="py-3 text-sm border-t border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-900">
+    <footer className="py-3 text-sm border-t border-zinc-200 bg-white">
       {/* mobile: stacked and centered → md: one row */}
       <Container className="md:flex-row md:justify-between flex flex-col items-center gap-4">
         <div className="md:w-auto sm:flex-row w-full flex flex-col items-center justify-between gap-4">
@@ -19,7 +19,9 @@ export default function Footer() {
             ))}
           </nav>
         </div>
-        <p>&copy; {year} Al-Noor Institute. All rights reserved.</p>
+        <p className="text-zinc-500">
+          &copy; {year} Al-Noor Institute. All rights reserved.
+        </p>
       </Container>
     </footer>
   );

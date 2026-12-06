@@ -23,7 +23,7 @@ export default function MobileMenu() {
 
       {isOpen && (
         <div
-          className="absolute top-full left-0 w-full z-50 py-3 border-y border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-900"
+          className="absolute top-full left-0 w-full z-50 py-3 border-y border-zinc-200 bg-white"
           onClick={() => setIsOpen(false)}
         >
           <Container className="flex flex-col gap-1">
