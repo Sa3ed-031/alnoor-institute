@@ -11,7 +11,7 @@ export default function NavLink({ href, label }: NavItem) {
   return (
     <Link
       href={href}
-      className={`transition-colors duration-300 ${isActive ? "hover:text-blue-600 text-blue-600/80" : "hover:text-zinc-950 dark:hover:text-white"}`}
+      className={`transition-colors duration-300 ${isActive ? "hover:text-blue-600 text-blue-600/80" : "hover:text-zinc-950 text-zinc-600/80"}`}
       aria-current={isActive ? "page" : undefined}
     >
       {label}
