@@ -5,6 +5,7 @@ import { ArrowLeft, Clock } from "lucide-react";
 import { categoryLabels } from "@/lib/constants";
 import Container from "@/components/ui/Container";
 import { courses, getCourseBySlug } from "@/lib/data";
+import Image from "next/image";
 
 // runs at build time: tell Next which slugs to pre-render
 export async function generateStaticParams() {
@@ -17,7 +18,7 @@ export default async function CoursePage({
   const { slug } = await params;
   const course = getCourseBySlug(slug); // Course | undefined
 
-  if (!course) notFound(); // internally throws a special error that Next catches, // returns never → course is Course below
+  if (!course) notFound(); // returns never → course is Course below
 
   // TypeScript reasons: "if course were undefined, we'd never reach here"
   return (
@@ -33,9 +34,19 @@ export default async function CoursePage({
 
         {/* stacked on mobile → side by side from lg */}
         <div className="md:grid-cols-2 md:gap-12 grid grid-cols-1 items-center gap-8">
-          <img
+          <Image
             src={course.image}
             alt={course.title}
+            width={1600}
+            height={900}
+            loading="eager"
+            // ≥1152px: Container is capped → image stays ~520px
+            // 768–1152px: two columns → about half the screen
+            // <768px: one column → full width
+            // 1152 (max-w-6xl) − 64 (lg:px-8 × 2) = 1088  ← content width
+            // 1088 − 48 (md:gap-12)               = 1040
+            // 1040 ÷ 2                            = 520   ← image width
+            sizes="(min-width: 1152px) 520px, (min-width: 768px) 50vw, 100vw"
             className="w-full aspect-video object-cover rounded-2xl"
           />
 

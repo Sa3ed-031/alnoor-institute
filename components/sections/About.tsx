@@ -1,5 +1,6 @@
 import Link from "next/link";
 import Container from "@/components/ui/Container";
+import Image from "next/image";
 
 export default function About() {
   return (
@@ -13,16 +14,19 @@ export default function About() {
               aria-hidden="true" // decorative only
             />
 
-            <img
+            <Image
+              width={1040}
+              height={1249}
               src="/images/about.png"
-              alt="About Al-Noor Training Institute"
-              className="w-full relative object-cover shadow-lg" // relative: paints above the decoration
+              alt=""
+              sizes="448px"
+              className="w-full relative object-cover shadow-lg"
             />
           </div>
         </div>
 
         <div className="lg:items-start lg:text-left sm:gap-4 flex flex-col items-center gap-2 text-center">
-          <div className="flex flex-col gap-1 text-center">
+          <div className="flex flex-col gap-1">
             <p className="sm:text-base text-sm text-gray-500">About Us</p>
 
             <h2 className="lg:text-5xl sm:text-4xl text-3xl font-bold leading-tight text-[#0A1A44]">

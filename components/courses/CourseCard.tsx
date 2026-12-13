@@ -2,19 +2,24 @@ import Link from "next/link";
 import { ArrowRight, Clock } from "lucide-react";
 import type { Course } from "@/lib/types";
 import { categoryLabels } from "@/lib/constants";
+import Image from "next/image";
 
 type CourseCardProps = {
   course: Course;
+  isAboveFold?: boolean;
 };
 
-export default function CourseCard({ course }: CourseCardProps) {
+export default function CourseCard({ course, isAboveFold }: CourseCardProps) {
   return (
     // h-full: every card in a row gets the same height
     <article className="h-full flex flex-col overflow-hidden border rounded-2xl transition-shadow hover:shadow-lg border-zinc-200 bg-white">
-      {/* <img> for now, next/image on day 6 */}
-      <img
+      <Image
         src={course.image}
         alt={course.title}
+        width={1600}
+        height={900}
+        loading={isAboveFold ? "eager" : "lazy"}
+        sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
         className="w-full aspect-video object-cover"
       />
 

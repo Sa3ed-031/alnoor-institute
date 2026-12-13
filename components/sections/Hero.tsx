@@ -3,12 +3,20 @@ import { ArrowRight } from "lucide-react";
 
 import { stats } from "@/lib/constants";
 import Container from "@/components/ui/Container";
+import Image from "next/image";
 
 export default function Hero() {
   return (
     <section className="min-h-[min(calc(100svh-var(--navbar-height)),56rem)] py-6 flex items-center relative overflow-hidden">
       {/* background layers belong to the section, not the content */}
-      <div className="absolute inset-0 bg-[url(/images/hero.png)] bg-cover bg-center bg-no-repeat" />
+      <Image
+        src="/images/hero.png"
+        alt=""
+        fill
+        loading="eager"
+        sizes="100vw"
+        className="object-cover"
+      />
       <div className="absolute inset-0 bg-blue-950/30" />
 
       {/* relative: paints the content above the absolute background */}
