@@ -1,6 +1,13 @@
+import type { Metadata } from "next";
 import { courses } from "@/lib/data";
 import Container from "@/components/ui/Container";
 import CourseCard from "@/components/courses/CourseCard";
+
+export const metadata: Metadata = {
+  title: "Courses",
+  description:
+    "Browse language, programming and professional skills courses at Al-Noor Institute, with levels from beginner to advanced.",
+};
 
 export default function CoursesPage() {
   return (

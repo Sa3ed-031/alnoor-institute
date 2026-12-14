@@ -1,11 +1,30 @@
 import { notFound } from "next/navigation";
 import Link from "next/link";
+import Image from "next/image";
 import { ArrowLeft, Clock } from "lucide-react";
+import type { Metadata } from "next";
 
 import { categoryLabels } from "@/lib/constants";
 import Container from "@/components/ui/Container";
 import { courses, getCourseBySlug } from "@/lib/data";
-import Image from "next/image";
+
+export async function generateMetadata({
+  params,
+}: PageProps<"/courses/[slug]">): Promise<Metadata> {
+  const { slug } = await params;
+  const course = getCourseBySlug(slug);
+
+  if (!course) return { title: "Course Not Found" };
+  return {
+    title: course.title,
+    description: course.description,
+    openGraph: {
+      title: course.title,
+      description: course.description,
+      images: [course.image],
+    },
+  };
+}
 
 // runs at build time: tell Next which slugs to pre-render
 export async function generateStaticParams() {
@@ -20,7 +39,6 @@ export default async function CoursePage({
 
   if (!course) notFound(); // returns never → course is Course below
 
-  // TypeScript reasons: "if course were undefined, we'd never reach here"
   return (
     <section className="py-8">
       <Container className="flex flex-col gap-4">

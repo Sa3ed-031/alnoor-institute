@@ -16,9 +16,13 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Al-Noor Institute",
+  title: {
+    template: "%s | Al-Noor Institute", // %s is replaced by each page's own title
+    default: "Al-Noor Institute", // used when a page has no title of its own (e.g. home)
+  },
   description:
     "Al-Noor Training Institute — language, programming and professional skills courses.",
+  metadataBase: new URL("http://localhost:3000"), // later: the real Vercel URL
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
