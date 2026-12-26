@@ -9,7 +9,7 @@ export const metadata: Metadata = {
     "Browse language, programming and professional skills courses at Al-Noor Institute, with levels from beginner to advanced.",
 };
 
-export default function CoursesPage() {
+export default async function CoursesPage() {
   return (
     <section className="py-8">
       <Container className="sm:gap-10 flex flex-col gap-8">
